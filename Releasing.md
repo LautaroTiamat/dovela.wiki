@@ -127,7 +127,7 @@ Follow these steps once, to put the repository on GitHub and publish v1.0.0:
 `scripts/github/setup.sh` applies every setting below that the GitHub API allows. Run it once after the first push of `main` (see [above](#publishing-on-github-for-the-first-time)), and run it again whenever this list changes:
 
 - **General:** the description, the website address and the topics. Issues, discussions and the wiki are enabled, and projects are disabled. Only squash merges are allowed, and each one takes the title of its pull request. Branches are deleted after a merge.
-- **Private vulnerability reporting** (Settings → Code security). The [security policy](https://github.com/LautaroTiamat/dovela/blob/9a425f27598d619ac72818864bdcf8d1d903930c/.github/SECURITY.md) asks reporters to use it.
+- **Private vulnerability reporting** (Settings → Code security). The [security policy](https://github.com/LautaroTiamat/dovela/blob/9c499a97f433df2b90ff6a9122a7767daac26362/.github/SECURITY.md) asks reporters to use it.
 - **Secret scanning** and **push protection** (Settings → Code security).
 - **Dependabot alerts** and **Dependabot security updates** (Settings → Code security). `.github/dependabot.yml` also proposes monthly updates of the actions and of the Go dependencies. It excludes the modules of this repository, because they are updated together at release time.
 - A **ruleset** for `main`. It requires pull requests and the CI checks: the tests on both Go versions, gosec, the memory test, the database tests and CodeQL. It also blocks force pushes and deletion. No one can bypass this ruleset.

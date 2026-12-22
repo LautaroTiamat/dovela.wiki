@@ -147,4 +147,4 @@ Threats are grouped by trust boundary. Each threat is classified with STRIDE: **
 
 ## Reporting
 
-Report vulnerabilities privately, as described in the [security policy](https://github.com/LautaroTiamat/dovela/blob/9a425f27598d619ac72818864bdcf8d1d903930c/.github/SECURITY.md). Reports are in scope if they show that one of the controls above fails, or if they describe a threat that this document does not cover.
+Report vulnerabilities privately, as described in the [security policy](https://github.com/LautaroTiamat/dovela/blob/9c499a97f433df2b90ff6a9122a7767daac26362/.github/SECURITY.md). Reports are in scope if they show that one of the controls above fails, or if they describe a threat that this document does not cover.

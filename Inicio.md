@@ -135,7 +135,7 @@ DOCS_LANGUAGE=es   # la documentación se abre en español
 
 Los diagramas, incluidas las descargas en SVG y Mermaid, usan el idioma del lector. El texto que proviene de tu código, como los resúmenes, las descripciones y los mensajes de error, se muestra tal como está escrito.
 
-[`examples/bookstore`](https://github.com/LautaroTiamat/dovela/tree/9a425f27598d619ac72818864bdcf8d1d903930c/examples/bookstore) es una aplicación completa con siete endpoints, entre ellos un stream de eventos y un WebSocket. Usa transacciones, SQLite y simulaciones. [`examples/bookstore-sql`](https://github.com/LautaroTiamat/dovela/tree/9a425f27598d619ac72818864bdcf8d1d903930c/examples/bookstore-sql) construye el mismo catálogo sobre `database/sql` con SQL escrito a mano. Tiene cinco endpoints, sin el stream de eventos ni el WebSocket.
+[`examples/bookstore`](https://github.com/LautaroTiamat/dovela/tree/9c499a97f433df2b90ff6a9122a7767daac26362/examples/bookstore) es una aplicación completa con siete endpoints, entre ellos un stream de eventos y un WebSocket. Usa transacciones, SQLite y simulaciones. [`examples/bookstore-sql`](https://github.com/LautaroTiamat/dovela/tree/9c499a97f433df2b90ff6a9122a7767daac26362/examples/bookstore-sql) construye el mismo catálogo sobre `database/sql` con SQL escrito a mano. Tiene cinco endpoints, sin el stream de eventos ni el WebSocket.
 
 ## Comandos
 
@@ -183,7 +183,7 @@ Todos los módulos se publican juntos, con el mismo número de versión. El mód
 
 ## Documentación
 
-[docs/es/README.md](https://github.com/LautaroTiamat/dovela/blob/9a425f27598d619ac72818864bdcf8d1d903930c/docs/es/README.md) es el índice de la documentación. Todos los documentos también están disponibles en [inglés](https://github.com/LautaroTiamat/dovela/blob/9a425f27598d619ac72818864bdcf8d1d903930c/docs/README.md). La documentación completa también se puede leer y consultar con un buscador en el [sitio web](https://lautarotiamat.github.io/dovela/es/).
+[docs/es/README.md](https://github.com/LautaroTiamat/dovela/blob/9c499a97f433df2b90ff6a9122a7767daac26362/docs/es/README.md) es el índice de la documentación. Todos los documentos también están disponibles en [inglés](https://github.com/LautaroTiamat/dovela/blob/9c499a97f433df2b90ff6a9122a7767daac26362/docs/README.md). La documentación completa también se puede leer y consultar con un buscador en el [sitio web](https://lautarotiamat.github.io/dovela/es/).
 
 - [Convenciones](Convenciones): los patrones que reconoce Dovela. Lee este documento primero.
 - [Ejecutar un servicio](Ejecutar-un-servicio): `dovela.Run`, variables de entorno y configuración de la base de datos.
@@ -206,7 +206,7 @@ Todos los módulos se publican juntos, con el mismo número de versión. El mód
 
 ## Contribuir y seguridad
 
-[CONTRIBUTING.md](Cómo-contribuir) explica cómo compilar y probar el repositorio y qué requiere un cambio. Informa las vulnerabilidades de forma privada, como se describe en la [política de seguridad](https://github.com/LautaroTiamat/dovela/blob/9a425f27598d619ac72818864bdcf8d1d903930c/.github/SECURITY.md). No las informes en un issue público.
+[CONTRIBUTING.md](Cómo-contribuir) explica cómo compilar y probar el repositorio y qué requiere un cambio. Informa las vulnerabilidades de forma privada, como se describe en la [política de seguridad](https://github.com/LautaroTiamat/dovela/blob/9c499a97f433df2b90ff6a9122a7767daac26362/.github/SECURITY.md). No las informes en un issue público.
 
 ## Estado
 
@@ -216,4 +216,4 @@ El framework, `messaging` y los módulos de `contrib` se publican juntos, con el
 
 ## Licencia
 
-[MIT](https://github.com/LautaroTiamat/dovela/blob/9a425f27598d619ac72818864bdcf8d1d903930c/LICENSE)
+[MIT](https://github.com/LautaroTiamat/dovela/blob/9c499a97f433df2b90ff6a9122a7767daac26362/LICENSE)
