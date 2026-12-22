@@ -73,7 +73,7 @@ return func(yield func(live.Event[Progress], error) bool) {
 ```
 
 - Si el iterador entrega un error, el stream termina con un evento `dovela.problem`. Sus datos son el documento de problema que habría contenido una respuesta normal. Las causas internas se registran en el log y no se envían al cliente. Un handler que devuelve eventos nil y ningún error es un bug, y el cliente recibe un `500`.
-- El paquete `live` no importa el servidor (el paquete `dovela`) ni ninguna biblioteca de terceros. Por eso, los puertos y los casos de uso pueden devolver `live.Events` de sus tipos de dominio, y el handler los convierte con `live.Map`. El ejemplo [bookstore](https://github.com/LautaroTiamat/dovela/tree/c12f6deeb9cd88047e897f8b9ae4f6f28fb04cd9/examples/bookstore) funciona así.
+- El paquete `live` no importa el servidor (el paquete `dovela`) ni ninguna biblioteca de terceros. Por eso, los puertos y los casos de uso pueden devolver `live.Events` de sus tipos de dominio, y el handler los convierte con `live.Map`. El ejemplo [bookstore](https://github.com/LautaroTiamat/dovela/tree/aeef1b90a675eab4210e62aae86edece994b0baa/examples/bookstore) funciona así.
 
 ## El hub
 

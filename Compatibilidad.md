@@ -78,7 +78,7 @@ Las declaraciones obsoletas se eliminan solo en la siguiente versión mayor.
 
 Una nueva versión mayor es el último recurso. Solo se usa para un cambio que no puede hacerse de ninguna otra manera. Como exige Go, se publica con una ruta de módulo nueva (`github.com/LautaroTiamat/dovela/v2`). Por eso, las aplicaciones escritas para v1 siguen compilando con v1 y pueden pasar a la nueva versión cuando lo decidan. Cada nueva versión mayor incluye una guía de migración.
 
-Después de que se publica la siguiente versión mayor, la versión mayor anterior sigue recibiendo correcciones de seguridad durante **12 meses** desde esa fecha de publicación. Por ejemplo, v1 recibe correcciones durante 12 meses después de v2.0.0, y v2 las recibe durante 12 meses después de v3.0.0. Las correcciones se publican como versiones de parche de su versión menor más reciente. La fecha de fin de soporte se anuncia junto con la nueva versión mayor y figura en [SECURITY.md](https://github.com/LautaroTiamat/dovela/blob/c12f6deeb9cd88047e897f8b9ae4f6f28fb04cd9/.github/SECURITY.md#versiones-con-soporte).
+Después de que se publica la siguiente versión mayor, la versión mayor anterior sigue recibiendo correcciones de seguridad durante **12 meses** desde esa fecha de publicación. Por ejemplo, v1 recibe correcciones durante 12 meses después de v2.0.0, y v2 las recibe durante 12 meses después de v3.0.0. Las correcciones se publican como versiones de parche de su versión menor más reciente. La fecha de fin de soporte se anuncia junto con la nueva versión mayor y figura en [SECURITY.md](https://github.com/LautaroTiamat/dovela/blob/aeef1b90a675eab4210e62aae86edece994b0baa/.github/SECURITY.md#versiones-con-soporte).
 
 ## Para quienes contribuyen
 

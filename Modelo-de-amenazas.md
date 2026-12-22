@@ -147,4 +147,4 @@ Las amenazas se agrupan por frontera de confianza. Cada amenaza se clasifica con
 
 ## Cómo informar
 
-Informa las vulnerabilidades de forma privada, como se describe en la [política de seguridad](https://github.com/LautaroTiamat/dovela/blob/c12f6deeb9cd88047e897f8b9ae4f6f28fb04cd9/.github/SECURITY.md). Un informe está dentro del alcance si muestra que falla alguno de los controles anteriores, o si describe una amenaza que este documento no cubre.
+Informa las vulnerabilidades de forma privada, como se describe en la [política de seguridad](https://github.com/LautaroTiamat/dovela/blob/aeef1b90a675eab4210e62aae86edece994b0baa/.github/SECURITY.md). Un informe está dentro del alcance si muestra que falla alguno de los controles anteriores, o si describe una amenaza que este documento no cubre.
