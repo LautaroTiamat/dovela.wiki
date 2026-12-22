@@ -4,9 +4,21 @@ All notable changes are listed here, newest first. Dovela follows [semantic vers
 
 ## Unreleased
 
+No changes yet.
+
+## v1.0.1
+
+### Added
+
+- **A container image of the `dovela` command**, `ghcr.io/lautarotiamat/dovela`, for linux/amd64 and linux/arm64. Each release publishes it with signed build provenance, so projects that do not install Go tools can run, for example, `docker run --rm -v "$PWD:/src" ghcr.io/lautarotiamat/dovela:1.0.1 check` ([releasing](Releasing)).
+
 ### Fixed
 
-- **kafkadovela: a failed delivery is counted when its retry cannot be stored before the consumer stops.** If the partition was given up while a failed message was moving to its retry topic, Kafka delivered the message again with the same `Attempt`. The next delivery now reports the next attempt.
+- **kafkadovela: deliveries that end without an outcome are counted.** When a consumer gave a partition up (a stop, a rebalance or a deleted topic) while a failed message was moving to its retry topic, or while a message was still running, Kafka delivered the message again with the same `Attempt`. Every such message, not only the first of its partition, now reports the next attempt, so `MaxAttempts` holds. The counts travel in the metadata of the commit; a v1.0.0 replica reads them as no count, only during a rolling upgrade.
+
+### Changed
+
+- The base images of `cmd/dovela/Dockerfile` are pinned by digest, and the image builds the command for the platform it targets (`docker buildx build --platform`).
 
 ## v1.0.0
 
@@ -69,4 +81,4 @@ This is the first release. Dovela turns a Go application written in a hexagonal 
 - Supports Go 1.26 and 1.27. CI runs the tests of the framework, `messaging`, the `contrib` modules and the examples with the race detector. It also runs staticcheck, govulncheck, gosec, CodeQL, OpenSSF Scorecard, fuzzing (ClusterFuzzLite), tests against real databases and brokers, and a memory burst test.
 - The public API of every released module is recorded in `api/v1.txt` and checked on every change. This prevents breaking changes within v1 ([compatibility](Compatibility)).
 - Each release builds the `dovela` command reproducibly for six platforms. It includes checksums, a CycloneDX SBOM and signed SLSA build provenance ([releasing](Releasing)).
-- The documentation is available in English and Spanish ([docs](https://github.com/LautaroTiamat/dovela/blob/85481c87e9f77f07645b3009b9921f2885239db4/docs/README.md), [docs/es](https://github.com/LautaroTiamat/dovela/blob/85481c87e9f77f07645b3009b9921f2885239db4/docs/es/README.md)). It is also published as a [website](https://lautarotiamat.github.io/dovela/) on GitHub Pages, built from the same files and with search, and as the GitHub wiki.
+- The documentation is available in English and Spanish ([docs](https://github.com/LautaroTiamat/dovela/blob/c12f6deeb9cd88047e897f8b9ae4f6f28fb04cd9/docs/README.md), [docs/es](https://github.com/LautaroTiamat/dovela/blob/c12f6deeb9cd88047e897f8b9ae4f6f28fb04cd9/docs/es/README.md)). It is also published as a [website](https://lautarotiamat.github.io/dovela/) on GitHub Pages, built from the same files and with search, and as the GitHub wiki.

@@ -78,7 +78,7 @@ Deprecated declarations are removed only in the next major version.
 
 A new major version is a last resort. It is used only for a change that cannot be made in any other way. As Go requires, it is published under a new module path (`github.com/LautaroTiamat/dovela/v2`). Applications written for v1 therefore keep building with v1, and they can move to the new version when they choose. Each new major version comes with a migration guide.
 
-After the next major version is released, the previous major version continues to receive security fixes for **12 months** from that release date. For example, v1 receives fixes for 12 months after v2.0.0, and v2 receives fixes for 12 months after v3.0.0. The fixes are published as patch releases of its newest minor version. The end-of-support date is announced together with the new major version and listed in [SECURITY.md](https://github.com/LautaroTiamat/dovela/blob/85481c87e9f77f07645b3009b9921f2885239db4/.github/SECURITY.md#supported-versions).
+After the next major version is released, the previous major version continues to receive security fixes for **12 months** from that release date. For example, v1 receives fixes for 12 months after v2.0.0, and v2 receives fixes for 12 months after v3.0.0. The fixes are published as patch releases of its newest minor version. The end-of-support date is announced together with the new major version and listed in [SECURITY.md](https://github.com/LautaroTiamat/dovela/blob/c12f6deeb9cd88047e897f8b9ae4f6f28fb04cd9/.github/SECURITY.md#supported-versions).
 
 ## For contributors
 

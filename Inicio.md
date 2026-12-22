@@ -2,7 +2,7 @@
 
 [English](Home) · **Español**
 
-[![CI](https://github.com/LautaroTiamat/dovela/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/LautaroTiamat/dovela/actions/workflows/ci.yml) [![Go Reference](https://pkg.go.dev/badge/github.com/LautaroTiamat/dovela.svg)](https://pkg.go.dev/github.com/LautaroTiamat/dovela) [![Release](https://img.shields.io/github/v/release/LautaroTiamat/dovela)](https://github.com/LautaroTiamat/dovela/releases/latest) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/LautaroTiamat/dovela/badge)](https://scorecard.dev/viewer/?uri=github.com/LautaroTiamat/dovela) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/LautaroTiamat/dovela/blob/main/LICENSE)
+[![CI](https://github.com/LautaroTiamat/dovela/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/LautaroTiamat/dovela/actions/workflows/ci.yml) [![Go Reference](https://pkg.go.dev/badge/github.com/LautaroTiamat/dovela.svg)](https://pkg.go.dev/github.com/LautaroTiamat/dovela) [![Release](https://img.shields.io/github/v/release/LautaroTiamat/dovela)](https://github.com/LautaroTiamat/dovela/releases/latest) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/LautaroTiamat/dovela/badge)](https://scorecard.dev/viewer/?uri=github.com/LautaroTiamat/dovela) [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18578/badge)](https://www.bestpractices.dev/projects/18578) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/LautaroTiamat/dovela/blob/main/LICENSE)
 
 *Una dovela es una de las piedras en forma de cuña que forman un arco. Cada piedra sostiene a las demás, y la clave las mantiene en su lugar.*
 
@@ -137,7 +137,7 @@ DOCS_LANGUAGE=es   # la documentación se abre en español
 
 Los diagramas, incluidas las descargas en SVG y Mermaid, usan el idioma del lector. El texto que proviene de tu código, como los resúmenes, las descripciones y los mensajes de error, se muestra tal como está escrito.
 
-[`examples/bookstore`](https://github.com/LautaroTiamat/dovela/tree/85481c87e9f77f07645b3009b9921f2885239db4/examples/bookstore) es una aplicación completa con siete endpoints, entre ellos un stream de eventos y un WebSocket. Usa transacciones, SQLite y simulaciones. [`examples/bookstore-sql`](https://github.com/LautaroTiamat/dovela/tree/85481c87e9f77f07645b3009b9921f2885239db4/examples/bookstore-sql) construye el mismo catálogo sobre `database/sql` con SQL escrito a mano. Tiene cinco endpoints, sin el stream de eventos ni el WebSocket.
+[`examples/bookstore`](https://github.com/LautaroTiamat/dovela/tree/c12f6deeb9cd88047e897f8b9ae4f6f28fb04cd9/examples/bookstore) es una aplicación completa con siete endpoints, entre ellos un stream de eventos y un WebSocket. Usa transacciones, SQLite y simulaciones. [`examples/bookstore-sql`](https://github.com/LautaroTiamat/dovela/tree/c12f6deeb9cd88047e897f8b9ae4f6f28fb04cd9/examples/bookstore-sql) construye el mismo catálogo sobre `database/sql` con SQL escrito a mano. Tiene cinco endpoints, sin el stream de eventos ni el WebSocket.
 
 ## Comandos
 
@@ -155,6 +155,8 @@ Los diagramas, incluidas las descargas en SVG y Mermaid, usan el idioma del lect
 | `dovela version` | Imprime la versión de Dovela. |
 
 Los comandos `init`, `generate`, `check`, `openapi` y `diagram` aceptan `-C <dir>` para ejecutarse en otro directorio del módulo. El comando `build` lo acepta como primer argumento. Los diagramas se generan en SVG, salvo que se indique `-format mermaid`.
+
+Cada versión también publica el comando como imagen de contenedor, `ghcr.io/lautarotiamat/dovela`, para los proyectos que no instalan herramientas de Go. Ejecútala en el directorio del módulo, por ejemplo `docker run --rm -v "$PWD:/src" ghcr.io/lautarotiamat/dovela:1.0.1 check`.
 
 ## Módulos
 
@@ -185,7 +187,7 @@ Todos los módulos se publican juntos, con el mismo número de versión. El mód
 
 ## Documentación
 
-[docs/es/README.md](https://github.com/LautaroTiamat/dovela/blob/85481c87e9f77f07645b3009b9921f2885239db4/docs/es/README.md) es el índice de la documentación. Todos los documentos también están disponibles en [inglés](https://github.com/LautaroTiamat/dovela/blob/85481c87e9f77f07645b3009b9921f2885239db4/docs/README.md). La documentación completa también se puede leer y consultar con un buscador en el [sitio web](https://lautarotiamat.github.io/dovela/es/).
+[docs/es/README.md](https://github.com/LautaroTiamat/dovela/blob/c12f6deeb9cd88047e897f8b9ae4f6f28fb04cd9/docs/es/README.md) es el índice de la documentación. Todos los documentos también están disponibles en [inglés](https://github.com/LautaroTiamat/dovela/blob/c12f6deeb9cd88047e897f8b9ae4f6f28fb04cd9/docs/README.md). La documentación completa también se puede leer y consultar con un buscador en el [sitio web](https://lautarotiamat.github.io/dovela/es/).
 
 - [Convenciones](Convenciones): los patrones que reconoce Dovela. Lee este documento primero.
 - [Ejecutar un servicio](Ejecutar-un-servicio): `dovela.Run`, variables de entorno y configuración de la base de datos.
@@ -208,7 +210,7 @@ Todos los módulos se publican juntos, con el mismo número de versión. El mód
 
 ## Contribuir y seguridad
 
-[CONTRIBUTING.md](Cómo-contribuir) explica cómo compilar y probar el repositorio y qué requiere un cambio. Informa las vulnerabilidades de forma privada, como se describe en la [política de seguridad](https://github.com/LautaroTiamat/dovela/blob/85481c87e9f77f07645b3009b9921f2885239db4/.github/SECURITY.md). No las informes en un issue público.
+[CONTRIBUTING.md](Cómo-contribuir) explica cómo compilar y probar el repositorio y qué requiere un cambio. Informa las vulnerabilidades de forma privada, como se describe en la [política de seguridad](https://github.com/LautaroTiamat/dovela/blob/c12f6deeb9cd88047e897f8b9ae4f6f28fb04cd9/.github/SECURITY.md). No las informes en un issue público.
 
 ## Estado
 
@@ -218,4 +220,4 @@ El framework, `messaging` y los módulos de `contrib` se publican juntos, con el
 
 ## Licencia
 
-[MIT](https://github.com/LautaroTiamat/dovela/blob/85481c87e9f77f07645b3009b9921f2885239db4/LICENSE)
+[MIT](https://github.com/LautaroTiamat/dovela/blob/c12f6deeb9cd88047e897f8b9ae4f6f28fb04cd9/LICENSE)

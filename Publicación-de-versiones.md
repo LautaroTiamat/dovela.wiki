@@ -34,6 +34,7 @@ Un módulo que no cambió también recibe su etiqueta. De esta forma, un número
 2. Un único commit en `main`, el commit de la versión, cumple estas condiciones:
    - `const Version` en `dovela.go` contiene la versión nueva, sin la `v` inicial.
    - Cada `require` de un módulo de Dovela en `messaging/go.mod`, `contrib/*/go.mod` y `examples/*/go.mod` indica la versión nueva.
+   - El código generado de los ejemplos se vuelve a generar con `go tool dovela generate` en cada ejemplo, porque su manifiesto registra la versión. CI ejecuta `dovela check` en los ejemplos, y esta comprobación falla en caso contrario.
    - `CHANGELOG.md` tiene una sección para la versión, y el título de esa sección es exactamente `## v1.0.0`. El workflow de publicación copia las líneas que están debajo de este título en las notas de la versión, y falla si la sección no existe. Las entradas de la sección describen qué cambió para los usuarios.
    - La API pública nueva está registrada en `api/v1.txt`, `messaging/api/v1.txt` y `contrib/*/api/v1.txt`, y no se quitó nada de estos archivos.
    - Cada línea agregada a `internal/codegen/testdata/generated_api.txt` desde la versión anterior tiene una generación mayor que el `rt.Generation` de esa versión. Puedes ver estas líneas con `git diff <previous tag> -- internal/codegen/testdata/generated_api.txt`. Si no se cumple esta condición, el código generado por esta versión se compilaría con la versión anterior y luego fallaría por un nombre que falta. En ese caso, sube `rt.Generation` y vuelve a registrar el archivo. `rt.MinGeneration` solo cambia con una corrección de seguridad (consulta [docs/COMPATIBILITY.md](Compatibilidad#generaciones-del-código-generado)).
@@ -88,11 +89,18 @@ gh attestation verify dovela_v1.0.0_linux_amd64.tar.gz --repo LautaroTiamat/dove
   --predicate-type https://cyclonedx.org/bom
 ```
 
+Al mismo tiempo, el job `image` construye `cmd/dovela/Dockerfile` para linux/amd64 y linux/arm64 y lo publica en `ghcr.io/lautarotiamat/dovela`, con la versión sin la `v` inicial (`1.0.0`) y `latest` como etiquetas. Firma la procedencia de la compilación de la imagen, que se guarda en el registro junto a ella. Los usuarios verifican la imagen con:
+
+```sh
+gh attestation verify oci://ghcr.io/lautarotiamat/dovela:1.0.0 --repo LautaroTiamat/dovela
+```
+
 Los módulos de Go no necesitan una firma adicional. El comando `go` comprueba cada descarga contra la base de datos de sumas de verificación (sum.golang.org), así que una versión publicada no puede cambiar.
 
 ## Después de etiquetar
 
 - Revisa el borrador de la versión que creó el workflow, incluidos sus archivos y sus notas, y publícalo.
+- La primera vez que se publica una imagen, GitHub puede crear el paquete como privado. En ese caso, hazlo público una sola vez: en la página del paquete (**Packages** del repositorio), abre **Package settings → Change visibility**.
 - pkg.go.dev muestra la versión nueva después de que alguien la descarga. La comprobación de la versión ya lo hizo.
 
 ## Cuando una versión está rota
@@ -127,7 +135,7 @@ Sigue estos pasos una sola vez, para subir el repositorio a GitHub y publicar v1
 `scripts/github/setup.sh` aplica cada ajuste de la lista siguiente que permite la API de GitHub. Ejecútalo una vez después del primer push de `main` (consulta [más arriba](#publicar-en-github-por-primera-vez)), y vuelve a ejecutarlo cada vez que cambie esta lista:
 
 - **General:** la descripción, la dirección del sitio web y los temas. Los issues, las discusiones y la wiki están activados, y los proyectos están desactivados. Solo se permiten merges con squash, y cada uno toma el título de su pull request. Las ramas se borran después del merge.
-- **Private vulnerability reporting** (Settings → Code security). La [política de seguridad](https://github.com/LautaroTiamat/dovela/blob/85481c87e9f77f07645b3009b9921f2885239db4/.github/SECURITY.md#español) pide a quienes informan una vulnerabilidad que usen esta función.
+- **Private vulnerability reporting** (Settings → Code security). La [política de seguridad](https://github.com/LautaroTiamat/dovela/blob/c12f6deeb9cd88047e897f8b9ae4f6f28fb04cd9/.github/SECURITY.md#español) pide a quienes informan una vulnerabilidad que usen esta función.
 - **Secret scanning** y **push protection** (Settings → Code security).
 - **Dependabot alerts** y **Dependabot security updates** (Settings → Code security). `.github/dependabot.yml` además propone actualizaciones mensuales de las actions y de las dependencias de Go. Excluye los módulos de este repositorio, porque se actualizan juntos al publicar una versión.
 - Un **ruleset** para `main`. Exige pull requests y las comprobaciones de CI: las pruebas en ambas versiones de Go, gosec, la prueba de memoria, las pruebas de bases de datos y CodeQL. También bloquea los force push y el borrado de la rama. Nadie puede saltarse este ruleset.
