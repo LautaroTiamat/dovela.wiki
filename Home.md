@@ -2,7 +2,7 @@
 
 **English** · [Español](Inicio)
 
-[![CI](https://github.com/LautaroTiamat/dovela/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/LautaroTiamat/dovela/actions/workflows/ci.yml) [![Go Reference](https://pkg.go.dev/badge/github.com/LautaroTiamat/dovela.svg)](https://pkg.go.dev/github.com/LautaroTiamat/dovela) [![Release](https://img.shields.io/github/v/release/LautaroTiamat/dovela)](https://github.com/LautaroTiamat/dovela/releases/latest) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/LautaroTiamat/dovela/badge)](https://scorecard.dev/viewer/?uri=github.com/LautaroTiamat/dovela) [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18578/badge)](https://www.bestpractices.dev/projects/18578) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/LautaroTiamat/dovela/blob/main/LICENSE)
+[![CI](https://github.com/LautaroTiamat/dovela/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/LautaroTiamat/dovela/actions/workflows/ci.yml) [![Go Reference](https://pkg.go.dev/badge/github.com/LautaroTiamat/dovela.svg)](https://pkg.go.dev/github.com/LautaroTiamat/dovela) [![Release](https://img.shields.io/github/v/release/LautaroTiamat/dovela)](https://github.com/LautaroTiamat/dovela/releases/latest) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/LautaroTiamat/dovela/badge)](https://scorecard.dev/viewer/?uri=github.com/LautaroTiamat/dovela) [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18578/badge)](https://www.bestpractices.dev/projects/18578) [![Coverage](https://codecov.io/gh/LautaroTiamat/dovela/graph/badge.svg)](https://codecov.io/gh/LautaroTiamat/dovela) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/LautaroTiamat/dovela/blob/main/LICENSE)
 
 *A dovela (voussoir) is one of the wedge-shaped stones of an arch. Each stone supports the others, and the keystone holds them in place.*
 
@@ -137,7 +137,7 @@ DOCS_LANGUAGE=es   # docs open in Spanish
 
 Diagrams, including the SVG and Mermaid downloads, use the language of the reader. Text that comes from your code, such as summaries, descriptions and error messages, is shown as written.
 
-[`examples/bookstore`](https://github.com/LautaroTiamat/dovela/tree/aeef1b90a675eab4210e62aae86edece994b0baa/examples/bookstore) is a complete application with seven endpoints, including an event stream and a WebSocket. It uses transactions, SQLite and simulations. [`examples/bookstore-sql`](https://github.com/LautaroTiamat/dovela/tree/aeef1b90a675eab4210e62aae86edece994b0baa/examples/bookstore-sql) builds the same catalog on `database/sql` with hand-written SQL. It has five endpoints, without the event stream and the WebSocket.
+[`examples/bookstore`](https://github.com/LautaroTiamat/dovela/tree/067e2a995c13574470ca93d2f9b11a6aca97e1da/examples/bookstore) is a complete application with seven endpoints, including an event stream and a WebSocket. It uses transactions, SQLite and simulations. [`examples/bookstore-sql`](https://github.com/LautaroTiamat/dovela/tree/067e2a995c13574470ca93d2f9b11a6aca97e1da/examples/bookstore-sql) builds the same catalog on `database/sql` with hand-written SQL. It has five endpoints, without the event stream and the WebSocket.
 
 ## Commands
 
@@ -187,7 +187,7 @@ All modules are released together, under the same version number. The framework 
 
 ## Documentation
 
-[docs/README.md](https://github.com/LautaroTiamat/dovela/blob/aeef1b90a675eab4210e62aae86edece994b0baa/docs/README.md) is the index of the documentation. Every document is also available in [Spanish](https://github.com/LautaroTiamat/dovela/blob/aeef1b90a675eab4210e62aae86edece994b0baa/docs/es/README.md). The complete documentation can also be read and searched on the [website](https://lautarotiamat.github.io/dovela/).
+[docs/README.md](https://github.com/LautaroTiamat/dovela/blob/067e2a995c13574470ca93d2f9b11a6aca97e1da/docs/README.md) is the index of the documentation. Every document is also available in [Spanish](https://github.com/LautaroTiamat/dovela/blob/067e2a995c13574470ca93d2f9b11a6aca97e1da/docs/es/README.md). The complete documentation can also be read and searched on the [website](https://lautarotiamat.github.io/dovela/).
 
 - [Conventions](Conventions): the patterns that Dovela recognizes. Read this document first.
 - [Running a service](Running-a-service): `dovela.Run`, environment variables and database setup.
@@ -210,7 +210,9 @@ All modules are released together, under the same version number. The framework 
 
 ## Contributing and security
 
-[CONTRIBUTING.md](Contributing) explains how to build and test the repository and what a change requires. Report vulnerabilities privately, as described in the [security policy](https://github.com/LautaroTiamat/dovela/blob/aeef1b90a675eab4210e62aae86edece994b0baa/.github/SECURITY.md). Do not report them in a public issue.
+Ask questions and share ideas in [GitHub Discussions](https://github.com/LautaroTiamat/dovela/discussions), in English or Spanish. Report bugs as [issues](https://github.com/LautaroTiamat/dovela/issues).
+
+[CONTRIBUTING.md](Contributing) explains how to build and test the repository and what a change requires. Report vulnerabilities privately, as described in the [security policy](https://github.com/LautaroTiamat/dovela/blob/067e2a995c13574470ca93d2f9b11a6aca97e1da/.github/SECURITY.md). Do not report them in a public issue.
 
 ## Status
 
@@ -220,4 +222,4 @@ The framework, `messaging` and the `contrib` modules are released together, unde
 
 ## License
 
-[MIT](https://github.com/LautaroTiamat/dovela/blob/aeef1b90a675eab4210e62aae86edece994b0baa/LICENSE)
+[MIT](https://github.com/LautaroTiamat/dovela/blob/067e2a995c13574470ca93d2f9b11a6aca97e1da/LICENSE)

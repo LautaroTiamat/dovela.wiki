@@ -368,7 +368,7 @@ The `page` package describes pagination. It depends only on `fault`, so the doma
 | Rows added or removed meanwhile | shift the pages, so an item can appear twice or be missing | do not shift the pages |
 | Use it for | short lists with page numbers | long lists, feeds, exports and infinite scroll |
 
-Each example uses one kind. [bookstore](https://github.com/LautaroTiamat/dovela/tree/aeef1b90a675eab4210e62aae86edece994b0baa/examples/bookstore) pages by number with `gormdovela.FindPage`. [bookstore-sql](https://github.com/LautaroTiamat/dovela/tree/aeef1b90a675eab4210e62aae86edece994b0baa/examples/bookstore-sql) pages by cursor, with `page.EncodeCursor` and `page.DecodeCursor` in plain SQL.
+Each example uses one kind. [bookstore](https://github.com/LautaroTiamat/dovela/tree/067e2a995c13574470ca93d2f9b11a6aca97e1da/examples/bookstore) pages by number with `gormdovela.FindPage`. [bookstore-sql](https://github.com/LautaroTiamat/dovela/tree/067e2a995c13574470ca93d2f9b11a6aca97e1da/examples/bookstore-sql) pages by cursor, with `page.EncodeCursor` and `page.DecodeCursor` in plain SQL.
 
 #### Offset pagination
 

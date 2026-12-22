@@ -135,7 +135,7 @@ Sigue estos pasos una sola vez, para subir el repositorio a GitHub y publicar v1
 `scripts/github/setup.sh` aplica cada ajuste de la lista siguiente que permite la API de GitHub. Ejecútalo una vez después del primer push de `main` (consulta [más arriba](#publicar-en-github-por-primera-vez)), y vuelve a ejecutarlo cada vez que cambie esta lista:
 
 - **General:** la descripción, la dirección del sitio web y los temas. Los issues, las discusiones y la wiki están activados, y los proyectos están desactivados. Solo se permiten merges con squash, y cada uno toma el título de su pull request. Las ramas se borran después del merge.
-- **Private vulnerability reporting** (Settings → Code security). La [política de seguridad](https://github.com/LautaroTiamat/dovela/blob/aeef1b90a675eab4210e62aae86edece994b0baa/.github/SECURITY.md#español) pide a quienes informan una vulnerabilidad que usen esta función.
+- **Private vulnerability reporting** (Settings → Code security). La [política de seguridad](https://github.com/LautaroTiamat/dovela/blob/067e2a995c13574470ca93d2f9b11a6aca97e1da/.github/SECURITY.md#español) pide a quienes informan una vulnerabilidad que usen esta función.
 - **Secret scanning** y **push protection** (Settings → Code security).
 - **Dependabot alerts** y **Dependabot security updates** (Settings → Code security). `.github/dependabot.yml` además propone actualizaciones mensuales de las actions, de las dependencias de Go y de las imágenes base de los Dockerfiles. Excluye los módulos de este repositorio, porque se actualizan juntos al publicar una versión.
 - Un **ruleset** para `main`. Exige pull requests fusionados con squash, y las comprobaciones de CI: las pruebas en ambas versiones de Go, gosec, la prueba de memoria, las pruebas de bases de datos y CodeQL. Además, CodeQL no debe informar ninguna alerta nueva de severidad alta o superior. El historial debe ser lineal y cada commit debe estar firmado; GitHub firma los merges con squash que hace. También bloquea los force push y el borrado de la rama. Nadie puede saltarse este ruleset.
@@ -146,12 +146,16 @@ Sigue estos pasos una sola vez, para subir el repositorio a GitHub y publicar v1
 
 Un ajuste no tiene API, así que configúralo a mano: en Settings → General → Features, en Wikis, selecciona **Restrict editing to collaborators only**.
 
+Codecov también necesita un paso manual: inicia sesión una vez en [codecov.io](https://about.codecov.io/) con la cuenta de GitHub del repositorio. Hasta entonces, los pasos de subida del CI muestran un error en su registro, pero no hacen fallar los jobs.
+
 Las siguientes funciones no necesitan configuración. Solo necesitan los workflows de `.github/workflows`:
 
 - **Code scanning.** El workflow de CodeQL (`codeql.yml`) y Scorecard (`scorecard.yml`) suben sus resultados a Security → Code scanning. Agrega la insignia de Scorecard al README cuando la primera ejecución haya publicado resultados.
 - **ClusterFuzzLite** (`cflite.yml`) ejecuta pruebas de fuzzing en los pull requests y ejecuta una tanda más larga cada semana. Los fallos aparecen como ejecuciones fallidas, con la entrada que los reproduce adjunta.
 - **Website** (`pages.yml`) construye el sitio web desde `site/`. El sitio incluye los README, `docs/`, la guía de contribución, el registro de cambios y los diagramas de `examples/bookstore`, en inglés y en español. El workflow publica el sitio en GitHub Pages en cada push a `main` que cambie estos archivos. En los pull requests, solo construye el sitio y comprueba sus enlaces.
 - **Wiki** (`wiki.yml`) publica los documentos una vez que existe la primera página de la wiki.
+- **Cobertura.** El job `test` (con el Go más nuevo) y el job `databases` del CI miden la cobertura de cada módulo y la suben a Codecov, con las marcas `unit` e `integration`. Inician sesión con el token OIDC del job, así que no hace falta ningún secreto. `.github/codecov.yml` define lo que Codecov ignora; sus estados solo informan y no bloquean las fusiones.
+- **Discussions.** Los formularios de `.github/DISCUSSION_TEMPLATE/` se aplican a las categorías predeterminadas Q&A, Ideas y Show and tell. Las preguntas van a Q&A y los errores van a los issues.
 
 ## Versiones de Go
 

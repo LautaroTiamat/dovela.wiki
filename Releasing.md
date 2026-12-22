@@ -135,7 +135,7 @@ Follow these steps once, to put the repository on GitHub and publish v1.0.0:
 `scripts/github/setup.sh` applies every setting below that the GitHub API allows. Run it once after the first push of `main` (see [above](#publishing-on-github-for-the-first-time)), and run it again whenever this list changes:
 
 - **General:** the description, the website address and the topics. Issues, discussions and the wiki are enabled, and projects are disabled. Only squash merges are allowed, and each one takes the title of its pull request. Branches are deleted after a merge.
-- **Private vulnerability reporting** (Settings → Code security). The [security policy](https://github.com/LautaroTiamat/dovela/blob/aeef1b90a675eab4210e62aae86edece994b0baa/.github/SECURITY.md) asks reporters to use it.
+- **Private vulnerability reporting** (Settings → Code security). The [security policy](https://github.com/LautaroTiamat/dovela/blob/067e2a995c13574470ca93d2f9b11a6aca97e1da/.github/SECURITY.md) asks reporters to use it.
 - **Secret scanning** and **push protection** (Settings → Code security).
 - **Dependabot alerts** and **Dependabot security updates** (Settings → Code security). `.github/dependabot.yml` also proposes monthly updates of the actions, of the Go dependencies and of the base images of the Dockerfiles. It excludes the modules of this repository, because they are updated together at release time.
 - A **ruleset** for `main`. It requires pull requests merged with squash, and the CI checks: the tests on both Go versions, gosec, the memory test, the database tests and CodeQL. CodeQL must also report no new alert of high severity or above. The history must be linear and every commit signed; GitHub signs the squash merges it makes. It also blocks force pushes and deletion. No one can bypass this ruleset.
@@ -146,12 +146,16 @@ Follow these steps once, to put the repository on GitHub and publish v1.0.0:
 
 One setting has no API, so set it by hand: in Settings → General → Features, under Wikis, select **Restrict editing to collaborators only**.
 
+Codecov also needs one manual step: sign in at [codecov.io](https://about.codecov.io/) with the GitHub account of the repository, once. Until then, the upload steps of CI report an error in their log but do not fail the jobs.
+
 The following features need no setting. They only need the workflows in `.github/workflows`:
 
 - **Code scanning.** The CodeQL workflow (`codeql.yml`) and Scorecard (`scorecard.yml`) upload their results to Security → Code scanning. Add the Scorecard badge to the README after the first run has published results.
 - **ClusterFuzzLite** (`cflite.yml`) runs fuzz tests on pull requests and runs a longer batch every week. Crashes appear as failed runs, with the input that reproduces them attached.
 - **Website** (`pages.yml`) builds the website from `site/`. The website includes the READMEs, `docs/`, the contribution guide, the changelog and the diagrams of `examples/bookstore`, in English and Spanish. The workflow publishes the website on GitHub Pages on every push to `main` that changes these files. For pull requests, it only builds the website and checks its links.
 - **Wiki** (`wiki.yml`) publishes the documents after the first wiki page exists.
+- **Coverage.** The `test` job (on the newest Go) and the `databases` job of CI measure the coverage of every module and upload it to Codecov, with the flags `unit` and `integration`. They sign in with the OIDC token of the job, so no secret is needed. `.github/codecov.yml` sets what Codecov ignores; its statuses only inform and do not block merges.
+- **Discussions.** The forms in `.github/DISCUSSION_TEMPLATE/` apply to the default categories Q&A, Ideas and Show and tell. Questions go to Q&A, and bugs go to issues.
 
 ## Go versions
 
