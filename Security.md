@@ -2,7 +2,7 @@
 
 **English** · [Español](Seguridad)
 
-This document lists the controls that Dovela applies by default. It also gives a checklist for the people who run a service built with the framework. To report a vulnerability, follow the [security policy](https://github.com/LautaroTiamat/dovela/blob/2da4eb72f18cbb71dde768eef42e13aaa883471d/.github/SECURITY.md).
+This document lists the controls that Dovela applies by default. It also gives a checklist for the people who run a service built with the framework. To report a vulnerability, follow the [security policy](https://github.com/LautaroTiamat/dovela/blob/85481c87e9f77f07645b3009b9921f2885239db4/.github/SECURITY.md).
 
 ## Security model
 

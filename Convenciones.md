@@ -368,7 +368,7 @@ El paquete `page` describe la paginación. Solo depende de `fault`, así que el 
 | Las filas agregadas o quitadas mientras tanto | desplazan las páginas, así que un elemento puede aparecer dos veces o faltar | no desplazan las páginas |
 | Úsala para | listas cortas con números de página | listas largas, feeds, exportaciones y scroll infinito |
 
-Cada ejemplo usa un tipo. [bookstore](https://github.com/LautaroTiamat/dovela/tree/2da4eb72f18cbb71dde768eef42e13aaa883471d/examples/bookstore) pagina por número con `gormdovela.FindPage`. [bookstore-sql](https://github.com/LautaroTiamat/dovela/tree/2da4eb72f18cbb71dde768eef42e13aaa883471d/examples/bookstore-sql) pagina por cursor, con `page.EncodeCursor` y `page.DecodeCursor` en SQL directo.
+Cada ejemplo usa un tipo. [bookstore](https://github.com/LautaroTiamat/dovela/tree/85481c87e9f77f07645b3009b9921f2885239db4/examples/bookstore) pagina por número con `gormdovela.FindPage`. [bookstore-sql](https://github.com/LautaroTiamat/dovela/tree/85481c87e9f77f07645b3009b9921f2885239db4/examples/bookstore-sql) pagina por cursor, con `page.EncodeCursor` y `page.DecodeCursor` en SQL directo.
 
 #### Paginación por desplazamiento
 

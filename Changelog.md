@@ -4,7 +4,9 @@ All notable changes are listed here, newest first. Dovela follows [semantic vers
 
 ## Unreleased
 
-No changes yet.
+### Fixed
+
+- **kafkadovela: a failed delivery is counted when its retry cannot be stored before the consumer stops.** If the partition was given up while a failed message was moving to its retry topic, Kafka delivered the message again with the same `Attempt`. The next delivery now reports the next attempt.
 
 ## v1.0.0
 
@@ -67,4 +69,4 @@ This is the first release. Dovela turns a Go application written in a hexagonal 
 - Supports Go 1.26 and 1.27. CI runs the tests of the framework, `messaging`, the `contrib` modules and the examples with the race detector. It also runs staticcheck, govulncheck, gosec, CodeQL, OpenSSF Scorecard, fuzzing (ClusterFuzzLite), tests against real databases and brokers, and a memory burst test.
 - The public API of every released module is recorded in `api/v1.txt` and checked on every change. This prevents breaking changes within v1 ([compatibility](Compatibility)).
 - Each release builds the `dovela` command reproducibly for six platforms. It includes checksums, a CycloneDX SBOM and signed SLSA build provenance ([releasing](Releasing)).
-- The documentation is available in English and Spanish ([docs](https://github.com/LautaroTiamat/dovela/blob/2da4eb72f18cbb71dde768eef42e13aaa883471d/docs/README.md), [docs/es](https://github.com/LautaroTiamat/dovela/blob/2da4eb72f18cbb71dde768eef42e13aaa883471d/docs/es/README.md)). It is also published as a [website](https://lautarotiamat.github.io/dovela/) on GitHub Pages, built from the same files and with search, and as the GitHub wiki.
+- The documentation is available in English and Spanish ([docs](https://github.com/LautaroTiamat/dovela/blob/85481c87e9f77f07645b3009b9921f2885239db4/docs/README.md), [docs/es](https://github.com/LautaroTiamat/dovela/blob/85481c87e9f77f07645b3009b9921f2885239db4/docs/es/README.md)). It is also published as a [website](https://lautarotiamat.github.io/dovela/) on GitHub Pages, built from the same files and with search, and as the GitHub wiki.

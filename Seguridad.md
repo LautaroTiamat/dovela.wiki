@@ -2,7 +2,7 @@
 
 [English](Security) · **Español**
 
-Este documento enumera los controles que Dovela aplica por defecto. También incluye una lista de verificación para las personas que operan un servicio construido con el framework. Para informar una vulnerabilidad, sigue la [política de seguridad](https://github.com/LautaroTiamat/dovela/blob/2da4eb72f18cbb71dde768eef42e13aaa883471d/.github/SECURITY.md).
+Este documento enumera los controles que Dovela aplica por defecto. También incluye una lista de verificación para las personas que operan un servicio construido con el framework. Para informar una vulnerabilidad, sigue la [política de seguridad](https://github.com/LautaroTiamat/dovela/blob/85481c87e9f77f07645b3009b9921f2885239db4/.github/SECURITY.md).
 
 ## Modelo de seguridad
 
