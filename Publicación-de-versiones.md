@@ -78,7 +78,7 @@ Cuando esas comprobaciones pasan, el job `artifacts` realiza estos pasos:
 - Ejecuta `go mod verify`. Luego compila el comando `dovela` para Linux, macOS y Windows, en amd64 y arm64. La compilación es reproducible: usa `-trimpath`, no incluye build ID y usa marcas de tiempo fijas en los archivos comprimidos. Los archivos comprimidos son `.tar.gz`, o `.zip` para Windows, y cada uno incluye la `LICENSE`. Por último, el job escribe `SHA256SUMS`.
 - Escribe un SBOM CycloneDX del módulo raíz (`dovela.cdx.json`).
 - Firma la procedencia de build SLSA y el SBOM de cada archivo comprimido con las attestations de artefactos de GitHub. Estas attestations usan Sigstore sin claves. La identidad que firma es este workflow ejecutado en esta etiqueta.
-- Crea una versión **borrador** de GitHub llamada `Dovela v1.0.0`. El borrador contiene los archivos comprimidos, las sumas de verificación, el SBOM y el paquete de procedencia (`dovela_v1.0.0.intoto.jsonl`), y usa la sección del changelog como notas.
+- Crea una versión **borrador** de GitHub llamada `Dovela v1.0.0`. El borrador contiene los archivos comprimidos, las sumas de verificación, el SBOM y el paquete de procedencia (`dovela_v1.0.0.intoto.jsonl`), y usa la sección del changelog como notas, con los enlaces relativos al repositorio apuntando a los archivos del tag.
 
 Los archivos comprimidos se llaman `dovela_<tag>_<os>_<arch>`. Los usuarios verifican una descarga con la CLI de GitHub:
 
@@ -127,7 +127,7 @@ Sigue estos pasos una sola vez, para subir el repositorio a GitHub y publicar v1
 `scripts/github/setup.sh` aplica cada ajuste de la lista siguiente que permite la API de GitHub. Ejecútalo una vez después del primer push de `main` (consulta [más arriba](#publicar-en-github-por-primera-vez)), y vuelve a ejecutarlo cada vez que cambie esta lista:
 
 - **General:** la descripción, la dirección del sitio web y los temas. Los issues, las discusiones y la wiki están activados, y los proyectos están desactivados. Solo se permiten merges con squash, y cada uno toma el título de su pull request. Las ramas se borran después del merge.
-- **Private vulnerability reporting** (Settings → Code security). La [política de seguridad](https://github.com/LautaroTiamat/dovela/blob/2f5a6f88d2c0d9d1ac268f83342ed0255ad619d2/.github/SECURITY.md#español) pide a quienes informan una vulnerabilidad que usen esta función.
+- **Private vulnerability reporting** (Settings → Code security). La [política de seguridad](https://github.com/LautaroTiamat/dovela/blob/2da4eb72f18cbb71dde768eef42e13aaa883471d/.github/SECURITY.md#español) pide a quienes informan una vulnerabilidad que usen esta función.
 - **Secret scanning** y **push protection** (Settings → Code security).
 - **Dependabot alerts** y **Dependabot security updates** (Settings → Code security). `.github/dependabot.yml` además propone actualizaciones mensuales de las actions y de las dependencias de Go. Excluye los módulos de este repositorio, porque se actualizan juntos al publicar una versión.
 - Un **ruleset** para `main`. Exige pull requests y las comprobaciones de CI: las pruebas en ambas versiones de Go, gosec, la prueba de memoria, las pruebas de bases de datos y CodeQL. También bloquea los force push y el borrado de la rama. Nadie puede saltarse este ruleset.

@@ -307,5 +307,5 @@ Set `"database": {"outages": true}` in `dovela.json` to document `503 database_u
 
 ## Examples
 
-- [`examples/bookstore`](https://github.com/LautaroTiamat/dovela/tree/2f5a6f88d2c0d9d1ac268f83342ed0255ad619d2/examples/bookstore): GORM with SQLite.
-- [`examples/bookstore-sql`](https://github.com/LautaroTiamat/dovela/tree/2f5a6f88d2c0d9d1ac268f83342ed0255ad619d2/examples/bookstore-sql): the same application on `database/sql` with hand-written SQL.
+- [`examples/bookstore`](https://github.com/LautaroTiamat/dovela/tree/2da4eb72f18cbb71dde768eef42e13aaa883471d/examples/bookstore): GORM with SQLite.
+- [`examples/bookstore-sql`](https://github.com/LautaroTiamat/dovela/tree/2da4eb72f18cbb71dde768eef42e13aaa883471d/examples/bookstore-sql): the same application on `database/sql` with hand-written SQL.

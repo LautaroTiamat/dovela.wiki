@@ -78,7 +78,7 @@ When those checks pass, the `artifacts` job performs these steps:
 - It runs `go mod verify`. It then builds the `dovela` command for Linux, macOS and Windows, on amd64 and arm64. The build is reproducible: it uses `-trimpath`, no build ID and fixed timestamps in the archives. The archives are `.tar.gz` files, or `.zip` files for Windows, and each one includes the `LICENSE`. Finally, the job writes `SHA256SUMS`.
 - It writes a CycloneDX SBOM of the root module (`dovela.cdx.json`).
 - It signs the SLSA build provenance and the SBOM of every archive with GitHub artifact attestations. These attestations use Sigstore without keys. The signing identity is this workflow running on this tag.
-- It creates a **draft** GitHub release named `Dovela v1.0.0`. The draft contains the archives, the checksums, the SBOM and the provenance bundle (`dovela_v1.0.0.intoto.jsonl`), and it uses the changelog section as its notes.
+- It creates a **draft** GitHub release named `Dovela v1.0.0`. The draft contains the archives, the checksums, the SBOM and the provenance bundle (`dovela_v1.0.0.intoto.jsonl`), and it uses the changelog section as its notes, with the links relative to the repository pointing at the files of the tag.
 
 The archives are named `dovela_<tag>_<os>_<arch>`. Users verify a download with the GitHub CLI:
 
@@ -127,7 +127,7 @@ Follow these steps once, to put the repository on GitHub and publish v1.0.0:
 `scripts/github/setup.sh` applies every setting below that the GitHub API allows. Run it once after the first push of `main` (see [above](#publishing-on-github-for-the-first-time)), and run it again whenever this list changes:
 
 - **General:** the description, the website address and the topics. Issues, discussions and the wiki are enabled, and projects are disabled. Only squash merges are allowed, and each one takes the title of its pull request. Branches are deleted after a merge.
-- **Private vulnerability reporting** (Settings → Code security). The [security policy](https://github.com/LautaroTiamat/dovela/blob/2f5a6f88d2c0d9d1ac268f83342ed0255ad619d2/.github/SECURITY.md) asks reporters to use it.
+- **Private vulnerability reporting** (Settings → Code security). The [security policy](https://github.com/LautaroTiamat/dovela/blob/2da4eb72f18cbb71dde768eef42e13aaa883471d/.github/SECURITY.md) asks reporters to use it.
 - **Secret scanning** and **push protection** (Settings → Code security).
 - **Dependabot alerts** and **Dependabot security updates** (Settings → Code security). `.github/dependabot.yml` also proposes monthly updates of the actions and of the Go dependencies. It excludes the modules of this repository, because they are updated together at release time.
 - A **ruleset** for `main`. It requires pull requests and the CI checks: the tests on both Go versions, gosec, the memory test, the database tests and CodeQL. It also blocks force pushes and deletion. No one can bypass this ruleset.
