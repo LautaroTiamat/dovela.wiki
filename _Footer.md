@@ -1,0 +1,1 @@
+Generated from the documents of [the repository](https://github.com/LautaroTiamat/dovela/tree/9a425f27598d619ac72818864bdcf8d1d903930c/docs); edit them there, not here. · Generada a partir de los documentos [del repositorio](https://github.com/LautaroTiamat/dovela/tree/9a425f27598d619ac72818864bdcf8d1d903930c/docs/es); edítalos ahí, no aquí.
