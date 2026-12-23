@@ -137,7 +137,7 @@ DOCS_LANGUAGE=es   # docs open in Spanish
 
 Diagrams, including the SVG and Mermaid downloads, use the language of the reader. Text that comes from your code, such as summaries, descriptions and error messages, is shown as written.
 
-[`examples/bookstore`](https://github.com/LautaroTiamat/dovela/tree/132ce54fe42ca4b57978051d8f5f52da1a66cf8f/examples/bookstore) is a complete application with eight endpoints, including an event stream, a WebSocket and a CSV export. It uses transactions, SQLite and simulations. [`examples/bookstore-sql`](https://github.com/LautaroTiamat/dovela/tree/132ce54fe42ca4b57978051d8f5f52da1a66cf8f/examples/bookstore-sql) builds the same catalog on `database/sql` with hand-written SQL. It has five endpoints, without the event stream, the WebSocket and the CSV export.
+[`examples/bookstore`](https://github.com/LautaroTiamat/dovela/tree/c5a891130c783f55778537d88135c54c10c4dbde/examples/bookstore) is a complete application with eight endpoints, including an event stream, a WebSocket and a CSV export. It uses transactions, SQLite and simulations. [`examples/bookstore-sql`](https://github.com/LautaroTiamat/dovela/tree/c5a891130c783f55778537d88135c54c10c4dbde/examples/bookstore-sql) builds the same catalog on `database/sql` with hand-written SQL. It has five endpoints, without the event stream, the WebSocket and the CSV export.
 
 ## Commands
 
@@ -156,7 +156,7 @@ Diagrams, including the SVG and Mermaid downloads, use the language of the reade
 
 The `init`, `generate`, `check`, `openapi` and `diagram` commands accept `-C <dir>` to run in another directory of the module. The `build` command accepts it as its first argument. Diagrams are produced in SVG unless `-format mermaid` is given.
 
-Each release also publishes the command as a container image, `ghcr.io/lautarotiamat/dovela`, for projects that do not install Go tools. Run it in the directory of the module, for example `docker run --rm -v "$PWD:/src" ghcr.io/lautarotiamat/dovela:1.1.0 check`.
+Each release also publishes the command as a container image, `ghcr.io/lautarotiamat/dovela`, for projects that do not install Go tools. Run it in the directory of the module, for example `docker run --rm -v "$PWD:/src" ghcr.io/lautarotiamat/dovela:1.1.1 check`.
 
 ## Modules
 
@@ -187,7 +187,7 @@ All modules are released together, under the same version number. The framework 
 
 ## Documentation
 
-[docs/README.md](https://github.com/LautaroTiamat/dovela/blob/132ce54fe42ca4b57978051d8f5f52da1a66cf8f/docs/README.md) is the index of the documentation. Every document is also available in [Spanish](https://github.com/LautaroTiamat/dovela/blob/132ce54fe42ca4b57978051d8f5f52da1a66cf8f/docs/es/README.md). The complete documentation can also be read and searched on the [website](https://lautarotiamat.github.io/dovela/).
+[docs/README.md](https://github.com/LautaroTiamat/dovela/blob/c5a891130c783f55778537d88135c54c10c4dbde/docs/README.md) is the index of the documentation. Every document is also available in [Spanish](https://github.com/LautaroTiamat/dovela/blob/c5a891130c783f55778537d88135c54c10c4dbde/docs/es/README.md). The complete documentation can also be read and searched on the [website](https://lautarotiamat.github.io/dovela/).
 
 - [Conventions](Conventions): the patterns that Dovela recognizes. Read this document first.
 - [Running a service](Running-a-service): `dovela.Run`, environment variables and database setup.
@@ -212,7 +212,7 @@ All modules are released together, under the same version number. The framework 
 
 Ask questions and share ideas in [GitHub Discussions](https://github.com/LautaroTiamat/dovela/discussions), in English or Spanish. Report bugs as [issues](https://github.com/LautaroTiamat/dovela/issues).
 
-[CONTRIBUTING.md](Contributing) explains how to build and test the repository and what a change requires. Report vulnerabilities privately, as described in the [security policy](https://github.com/LautaroTiamat/dovela/blob/132ce54fe42ca4b57978051d8f5f52da1a66cf8f/.github/SECURITY.md). Do not report them in a public issue.
+[CONTRIBUTING.md](Contributing) explains how to build and test the repository and what a change requires. Report vulnerabilities privately, as described in the [security policy](https://github.com/LautaroTiamat/dovela/blob/c5a891130c783f55778537d88135c54c10c4dbde/.github/SECURITY.md). Do not report them in a public issue.
 
 ## Status
 
@@ -222,4 +222,4 @@ The framework, `messaging` and the `contrib` modules are released together, unde
 
 ## License
 
-[MIT](https://github.com/LautaroTiamat/dovela/blob/132ce54fe42ca4b57978051d8f5f52da1a66cf8f/LICENSE)
+[MIT](https://github.com/LautaroTiamat/dovela/blob/c5a891130c783f55778537d88135c54c10c4dbde/LICENSE)

@@ -309,5 +309,5 @@ An endpoint uses the database when its flow touches a table or opens a unit of w
 
 ## Examples
 
-- [`examples/bookstore`](https://github.com/LautaroTiamat/dovela/tree/132ce54fe42ca4b57978051d8f5f52da1a66cf8f/examples/bookstore): GORM with SQLite.
-- [`examples/bookstore-sql`](https://github.com/LautaroTiamat/dovela/tree/132ce54fe42ca4b57978051d8f5f52da1a66cf8f/examples/bookstore-sql): the same application on `database/sql` with hand-written SQL.
+- [`examples/bookstore`](https://github.com/LautaroTiamat/dovela/tree/c5a891130c783f55778537d88135c54c10c4dbde/examples/bookstore): GORM with SQLite.
+- [`examples/bookstore-sql`](https://github.com/LautaroTiamat/dovela/tree/c5a891130c783f55778537d88135c54c10c4dbde/examples/bookstore-sql): the same application on `database/sql` with hand-written SQL.
