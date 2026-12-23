@@ -248,7 +248,7 @@ Consulta [Paginación](Convenciones#paginación). Para la concurrencia optimista
 
 ## Simulaciones
 
-Una simulación ejecuta un endpoint desde la interfaz de documentación (`/_dovela`). Se ejecuta dentro de una transacción en cada base de datos que tiene un simulador. Cuando la simulación termina, todas esas transacciones se deshacen, sea cual sea la respuesta del endpoint. Cerrar la página también las deshace. `Setup` agrega el simulador cuando las simulaciones están activadas. La traza de una simulación muestra las sentencias con sus argumentos y una muestra de las filas que devolvió cada sentencia. Los límites son 500 filas y 40 columnas por sentencia, y 50.000 celdas y 4 MiB de texto por simulación. Los valores de las columnas cuyos nombres parecen credenciales (`password`, `secret`, `token`, `api_key`, `salt`…) se muestran como `••••••`. Los exportadores como `contrib/oteldovela` nunca reciben argumentos ni filas.
+Una simulación ejecuta un endpoint desde la interfaz de documentación (`/_dovela`). Se ejecuta dentro de una transacción en cada base de datos que tiene un simulador. Cuando la simulación termina, todas esas transacciones se deshacen, sea cual sea la respuesta del endpoint. Cerrar la página también las deshace. `Setup` agrega el simulador cuando las simulaciones están activadas. La traza de una simulación muestra las sentencias con sus argumentos y una muestra de las filas que devolvió cada sentencia. Los límites son 500 filas y 40 columnas por sentencia, y 50.000 celdas y 4 MiB de texto por simulación. Los valores de las columnas cuyos nombres parecen credenciales (`password`, `secret`, `token`, `api_key`, `salt`, `cookie`, `session`…) se muestran como `••••••`. Los exportadores como `contrib/oteldovela` nunca reciben argumentos ni filas.
 
 Los handlers pueden llamar a `dovela.Simulating(ctx)` para desactivar otros efectos secundarios, como correos o pagos. Los trabajos publicados en la [cola](Trabajos-en-segundo-plano) y los mensajes guardados en el outbox se deshacen junto con todo lo demás.
 
@@ -305,7 +305,9 @@ Los conflictos frecuentes indican un problema en la aplicación, como transaccio
 
 Define `"database": {"outages": true}` en `dovela.json` para documentar `503 database_unavailable` en cada endpoint que usa la base de datos. Define `"conflicts": true` en el mismo objeto para documentar `503 transaction_conflict`. Ambos ajustes funcionan con cualquiera de las dos integraciones.
 
+Un endpoint usa la base de datos cuando su flujo toca una tabla o abre una unidad de trabajo. También la usa cuando algo que alcanza ejecuta sentencias con `database/sql`, GORM, `sqldovela` o `gormdovela`, aunque el analizador no pueda saber las tablas, como con el texto SQL que se arma en tiempo de ejecución.
+
 ## Ejemplos
 
-- [`examples/bookstore`](https://github.com/LautaroTiamat/dovela/tree/067e2a995c13574470ca93d2f9b11a6aca97e1da/examples/bookstore): GORM con SQLite.
-- [`examples/bookstore-sql`](https://github.com/LautaroTiamat/dovela/tree/067e2a995c13574470ca93d2f9b11a6aca97e1da/examples/bookstore-sql): la misma aplicación sobre `database/sql` con SQL escrito a mano.
+- [`examples/bookstore`](https://github.com/LautaroTiamat/dovela/tree/132ce54fe42ca4b57978051d8f5f52da1a66cf8f/examples/bookstore): GORM con SQLite.
+- [`examples/bookstore-sql`](https://github.com/LautaroTiamat/dovela/tree/132ce54fe42ca4b57978051d8f5f52da1a66cf8f/examples/bookstore-sql): la misma aplicación sobre `database/sql` con SQL escrito a mano.

@@ -248,7 +248,7 @@ See [Pagination](Conventions#pagination). For optimistic concurrency with `If-Ma
 
 ## Simulations
 
-A simulation runs an endpoint from the docs UI (`/_dovela`). It runs inside a transaction on every database that has a simulator. When the simulation ends, all those transactions are rolled back, whatever the endpoint returned. Closing the page also rolls them back. `Setup` adds the simulator when simulations are enabled. The trace of a simulation shows the statements with their arguments and a sample of the rows that each statement returned. The limits are 500 rows and 40 columns per statement, and 50,000 cells and 4 MiB of text per simulation. Values of columns whose names look like credentials (`password`, `secret`, `token`, `api_key`, `salt`…) are shown as `••••••`. Exporters such as `contrib/oteldovela` never receive arguments or rows.
+A simulation runs an endpoint from the docs UI (`/_dovela`). It runs inside a transaction on every database that has a simulator. When the simulation ends, all those transactions are rolled back, whatever the endpoint returned. Closing the page also rolls them back. `Setup` adds the simulator when simulations are enabled. The trace of a simulation shows the statements with their arguments and a sample of the rows that each statement returned. The limits are 500 rows and 40 columns per statement, and 50,000 cells and 4 MiB of text per simulation. Values of columns whose names look like credentials (`password`, `secret`, `token`, `api_key`, `salt`, `cookie`, `session`…) are shown as `••••••`. Exporters such as `contrib/oteldovela` never receive arguments or rows.
 
 Handlers can call `dovela.Simulating(ctx)` to disable other side effects, such as e-mails or payments. Jobs published to the [queue](Background-jobs) and messages stored in the outbox are rolled back with everything else.
 
@@ -305,7 +305,9 @@ Frequent conflicts indicate a problem in the application, such as transactions t
 
 Set `"database": {"outages": true}` in `dovela.json` to document `503 database_unavailable` on every endpoint that uses the database. Set `"conflicts": true` in the same object to document `503 transaction_conflict`. Both settings work with either integration.
 
+An endpoint uses the database when its flow touches a table or opens a unit of work. It also uses it when anything it reaches runs statements through `database/sql`, GORM, `sqldovela` or `gormdovela`, even if the analyzer cannot tell the tables, as with SQL text built at run time.
+
 ## Examples
 
-- [`examples/bookstore`](https://github.com/LautaroTiamat/dovela/tree/067e2a995c13574470ca93d2f9b11a6aca97e1da/examples/bookstore): GORM with SQLite.
-- [`examples/bookstore-sql`](https://github.com/LautaroTiamat/dovela/tree/067e2a995c13574470ca93d2f9b11a6aca97e1da/examples/bookstore-sql): the same application on `database/sql` with hand-written SQL.
+- [`examples/bookstore`](https://github.com/LautaroTiamat/dovela/tree/132ce54fe42ca4b57978051d8f5f52da1a66cf8f/examples/bookstore): GORM with SQLite.
+- [`examples/bookstore-sql`](https://github.com/LautaroTiamat/dovela/tree/132ce54fe42ca4b57978051d8f5f52da1a66cf8f/examples/bookstore-sql): the same application on `database/sql` with hand-written SQL.

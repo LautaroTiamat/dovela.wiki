@@ -33,11 +33,13 @@ Un módulo que no cambió también recibe su etiqueta. De esta forma, un número
 1. CI pasa en `main` con todas las versiones de Go de su matriz.
 2. Un único commit en `main`, el commit de la versión, cumple estas condiciones:
    - `const Version` en `dovela.go` contiene la versión nueva, sin la `v` inicial.
-   - Cada `require` de un módulo de Dovela en `messaging/go.mod`, `contrib/*/go.mod` y `examples/*/go.mod` indica la versión nueva.
+   - Cada `require` de un módulo de Dovela en `messaging/go.mod`, `contrib/*/go.mod`, `examples/*/go.mod` y `site/go.mod` indica la versión nueva. El sitio nunca se etiqueta, pero arma la documentación con el módulo raíz.
    - El código generado de los ejemplos se vuelve a generar con `go tool dovela generate` en cada ejemplo, porque su manifiesto registra la versión. CI ejecuta `dovela check` en los ejemplos, y esta comprobación falla en caso contrario.
+   - Los ejemplos de comandos de `README.md` y `README.es.md` que indican una versión, como la etiqueta de la imagen de contenedor, indican la versión nueva.
    - `CHANGELOG.md` tiene una sección para la versión, y el título de esa sección es exactamente `## v1.0.0`. El workflow de publicación copia las líneas que están debajo de este título en las notas de la versión, y falla si la sección no existe. Las entradas de la sección describen qué cambió para los usuarios.
    - La API pública nueva está registrada en `api/v1.txt`, `messaging/api/v1.txt` y `contrib/*/api/v1.txt`, y no se quitó nada de estos archivos.
    - Cada línea agregada a `internal/codegen/testdata/generated_api.txt` desde la versión anterior tiene una generación mayor que el `rt.Generation` de esa versión. Puedes ver estas líneas con `git diff <previous tag> -- internal/codegen/testdata/generated_api.txt`. Si no se cumple esta condición, el código generado por esta versión se compilaría con la versión anterior y luego fallaría por un nombre que falta. En ese caso, sube `rt.Generation` y vuelve a registrar el archivo. `rt.MinGeneration` solo cambia con una corrección de seguridad (consulta [docs/COMPATIBILITY.md](Compatibilidad#generaciones-del-código-generado)).
+   - Si `rt.Generation` cambió, el final de [Generaciones del código generado](Compatibilidad#generaciones-del-código-generado) indica los valores de la versión nueva.
 3. Ejecuta todas las pruebas sobre ese commit, de la misma forma que CI. `TestModulesReleaseTogether` detecta cualquier versión que no se haya actualizado.
 
 ## Etiquetado
@@ -64,6 +66,8 @@ git tag -v "$v"
 git push --atomic origin $(git tag --points-at HEAD | grep /)
 git push origin "$v"
 ```
+
+Antes de subir, comprueba que `git tag --points-at HEAD` lista una etiqueta para el módulo raíz, una para `messaging` y una para cada directorio de `contrib/`.
 
 La etiqueta raíz se sube por separado por dos motivos. Primero, al subirla se inicia la comprobación de la versión, y esa comprobación falla cuando falta la etiqueta de algún módulo. Segundo, GitHub no inicia ningún workflow para las etiquetas de un push que crea más de tres etiquetas a la vez.
 
@@ -135,7 +139,7 @@ Sigue estos pasos una sola vez, para subir el repositorio a GitHub y publicar v1
 `scripts/github/setup.sh` aplica cada ajuste de la lista siguiente que permite la API de GitHub. Ejecútalo una vez después del primer push de `main` (consulta [más arriba](#publicar-en-github-por-primera-vez)), y vuelve a ejecutarlo cada vez que cambie esta lista:
 
 - **General:** la descripción, la dirección del sitio web y los temas. Los issues, las discusiones y la wiki están activados, y los proyectos están desactivados. Solo se permiten merges con squash, y cada uno toma el título de su pull request. Las ramas se borran después del merge.
-- **Private vulnerability reporting** (Settings → Code security). La [política de seguridad](https://github.com/LautaroTiamat/dovela/blob/067e2a995c13574470ca93d2f9b11a6aca97e1da/.github/SECURITY.md#español) pide a quienes informan una vulnerabilidad que usen esta función.
+- **Private vulnerability reporting** (Settings → Code security). La [política de seguridad](https://github.com/LautaroTiamat/dovela/blob/132ce54fe42ca4b57978051d8f5f52da1a66cf8f/.github/SECURITY.md#español) pide a quienes informan una vulnerabilidad que usen esta función.
 - **Secret scanning** y **push protection** (Settings → Code security).
 - **Dependabot alerts** y **Dependabot security updates** (Settings → Code security). `.github/dependabot.yml` además propone actualizaciones mensuales de las actions, de las dependencias de Go y de las imágenes base de los Dockerfiles. Excluye los módulos de este repositorio, porque se actualizan juntos al publicar una versión.
 - Un **ruleset** para `main`. Exige pull requests fusionados con squash, y las comprobaciones de CI: las pruebas en ambas versiones de Go, gosec, la prueba de memoria, las pruebas de bases de datos y CodeQL. Además, CodeQL no debe informar ninguna alerta nueva de severidad alta o superior. El historial debe ser lineal y cada commit debe estar firmado; GitHub firma los merges con squash que hace. También bloquea los force push y el borrado de la rama. Nadie puede saltarse este ruleset.
