@@ -309,5 +309,5 @@ Un endpoint usa la base de datos cuando su flujo toca una tabla o abre una unida
 
 ## Ejemplos
 
-- [`examples/bookstore`](https://github.com/LautaroTiamat/dovela/tree/c5a891130c783f55778537d88135c54c10c4dbde/examples/bookstore): GORM con SQLite.
-- [`examples/bookstore-sql`](https://github.com/LautaroTiamat/dovela/tree/c5a891130c783f55778537d88135c54c10c4dbde/examples/bookstore-sql): la misma aplicación sobre `database/sql` con SQL escrito a mano.
+- [`examples/bookstore`](https://github.com/LautaroTiamat/dovela/tree/43a7c6fcf4110e43660b8fe4386643b244f90ec2/examples/bookstore): GORM con SQLite.
+- [`examples/bookstore-sql`](https://github.com/LautaroTiamat/dovela/tree/43a7c6fcf4110e43660b8fe4386643b244f90ec2/examples/bookstore-sql): la misma aplicación sobre `database/sql` con SQL escrito a mano.
